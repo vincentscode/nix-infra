@@ -1,0 +1,46 @@
+name: Nix Flake Build
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["**"]
+
+permissions:
+  contents: read
+
+jobs:
+  discover-hosts:
+    runs-on: ubuntu-latest
+    outputs:
+      hosts: ${{ steps.hosts.outputs.hosts }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: cachix/install-nix-action@v31
+
+      - id: hosts
+        run: echo "hosts=$(nix eval --json --apply builtins.attrNames .#nixosConfigurations)" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: discover-hosts
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        host: ${{ fromJSON(needs.discover-hosts.outputs.hosts) }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: cachix/install-nix-action@v31
+
+      - uses: cachix/cachix-action@v17
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        with:
+          name: vincentscode-nix-infra
+          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
+          signingKey: "${{ secrets.CACHIX_SIGNING_KEY }}"
+
+      - name: Build host
+        env:
+          HOST: ${{ matrix.host }}
+        run: nix build ".#nixosConfigurations.${HOST}.config.system.build.toplevel" --no-link
