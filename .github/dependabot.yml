@@ -8,3 +8,6 @@ updates:
       nix-deps:
         patterns:
           - "*"
+    cooldown:
+      default-days: 3
+
