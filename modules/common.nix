@@ -27,8 +27,6 @@
     "vincentscode-nix-infra.cachix.org-1:9f1+Z9+NgYenjsws9m1jMizqsehBk9UXSs+mVEy0EkY="
   ];
 
-  nix.settings.max-jobs = 0;
-
   nix.settings.experimental-features = ["nix-command" "flakes"];
 
   nix.settings.auto-optimise-store = true;
