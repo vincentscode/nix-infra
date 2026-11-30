@@ -14,8 +14,6 @@
 
     config = {
       dbtype = "pgsql";
-      adminuser = null;
-      adminpassFile = null;
     };
 
     settings = {
