@@ -20,13 +20,24 @@
     manageHostName = true;
   };
 
+  nix.settings.extra-substituters = [
+    "https://vincentscode-nix-infra.cachix.org"
+  ];
+  nix.settings.extra-trusted-public-keys = [
+    "vincentscode-nix-infra.cachix.org-1:9f1+Z9+NgYenjsws9m1jMizqsehBk9UXSs+mVEy0EkY="
+  ];
+
+  nix.settings.max-jobs = 0;
+
   nix.settings.experimental-features = ["nix-command" "flakes"];
 
   nix.settings.auto-optimise-store = true;
   nix.gc.automatic = true;
   nix.gc.options = "--delete-older-than 7d";
 
-  services.journald.storage = "volatile";
+  services.journald.settings.Journal = {
+    Storage = "volatile";
+  };
 
   services.openssh.settings.PasswordAuthentication = false;
 
