@@ -24,7 +24,7 @@ in
   ];
 
   # nextcloud configuration
-  services.nextcloud.package = pkgs.nextcloud34;
+  services.nextcloud.package = pkgs.nextcloud35;
   services.nextcloud.datadir = "/mnt/application-data/data";
   sops.secrets.cloudflare-api-token-env = {};
 
