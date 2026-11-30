@@ -44,6 +44,12 @@ cat /etc/ssh/ssh_host_ed25519_key.pub | nix --extra-experimental-features 'nix-c
 Monitoring is done primarily through self-checks which ping [healthchecks.io](https://healthchecks.io/) on success.
 All hosts implement a custom [service self-check](./modules/service-self-check-heartbeat.nix), which checks the primary service functionality and a standardized [update self-check](./modules/update-self-check-heartbeat.nix), which just verifies that automatic updates are working by comparing the system's revision id with the revision id of this repository.
 
+## Build Cache
+
+[Cachix](https://www.cachix.org/) is used as a build cache so the small containers do not have to build their software locally.
+The cache is publically available at https://app.cachix.org/cache/vincentscode-nix-infra.
+Its contents are signed.
+
 ## Notes
 
 Evaluating flake outputs for testing before deployment:
