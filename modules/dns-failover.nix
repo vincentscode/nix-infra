@@ -6,7 +6,7 @@ let
       bind.host
     ];
     text = ''
-      host example.com 127.0.0.1 > /dev/null 2>&1
+      host failover.ping.schmandt.net 127.0.0.1 > /dev/null 2>&1
     '';
   };
 in
