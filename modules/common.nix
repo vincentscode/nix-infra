@@ -1,4 +1,4 @@
-{ modulesPath, pkgs, self, config, comin, sops-nix, flakeUrl, ... }:
+{ modulesPath, lib, pkgs, self, config, comin, sops-nix, flakeUrl, ... }:
 {
   system.stateVersion = "26.05";
   system.configurationRevision = self.rev or self.dirtyRev or null;
@@ -55,7 +55,17 @@
     };
   };
 
-  networking.domain = "schmandt.net";
+  networking = {
+    resolvconf.enable = false;
+    dhcpcd.enable = false;
+    domain = "schmandt.net";
+    useHostResolvConf = lib.mkForce true;
+    networkmanager = {
+      enable = true;
+      dns = "none";
+    };
+  };
+  services.resolved.enable = false;
 
   environment.systemPackages = with pkgs; [
     git
