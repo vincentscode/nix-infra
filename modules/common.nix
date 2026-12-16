@@ -1,4 +1,4 @@
-{ modulesPath, pkgs, self, config, comin, sops-nix, flakeUrl, ... }:
+{ modulesPath, lib, pkgs, self, config, comin, sops-nix, flakeUrl, ... }:
 {
   system.stateVersion = "26.05";
   system.configurationRevision = self.rev or self.dirtyRev or null;
@@ -16,7 +16,10 @@
 
     privileged = false;
 
+    # we do not want to manage the network (i.e., we want to manage it through proxmox instead)
     manageNetwork = false;
+
+    # we want to manage the hostname ourselves
     manageHostName = true;
   };
 
@@ -52,10 +55,18 @@
     acceptTerms = true;
     defaults = {
       email = "admin@${config.networking.domain}";
+      extraLegoFlags = [
+        "--dns.resolvers=1.1.1.1:53"
+      ];
     };
   };
 
   networking.domain = "schmandt.net";
+
+  # actually honor proxmox dns settings
+  networking.useHostResolvConf = lib.mkForce true;
+  networking.resolvconf.enable = lib.mkForce false;
+  services.resolved.enable = lib.mkForce false;
 
   environment.systemPackages = with pkgs; [
     git
