@@ -13,7 +13,9 @@ let
       EXIT_CODE=$?
       set -o errexit
 
-      curl --silent --retry 3 "$healthcheck_url/$EXIT_CODE" > /dev/null 2>&1
+      if [[ $EXIT_CODE == 0 ]]; then
+        curl --silent --retry 3 "$healthcheck_url/$EXIT_CODE" > /dev/null 2>&1
+      fi
     '';
   };
 in
