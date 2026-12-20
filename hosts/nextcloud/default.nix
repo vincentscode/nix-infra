@@ -1,4 +1,4 @@
-{ pkgs, config, ... }:
+{ pkgs, unstable, config, ... }:
 let
   service-self-check-heartbeat = pkgs.writeShellApplication {
     name = "service-self-check-heartbeat";
@@ -21,12 +21,16 @@ in
   # modules
   imports = [
     ../../modules/nextcloud.nix
+    ../../modules/mail.nix
   ];
 
   # nextcloud configuration
-  services.nextcloud.package = pkgs.nextcloud35;
+  services.nextcloud.package = unstable.nextcloud35;
   services.nextcloud.datadir = "/mnt/application-data/data";
   sops.secrets.cloudflare-api-token-env = {};
+
+  # mail configuration
+  sops.secrets.msmtprc = {};
 
   # update-self-check-heartbeat configuration
   sops.secrets.update-healthcheck-url = {};
