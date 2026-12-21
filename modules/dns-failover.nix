@@ -1,4 +1,4 @@
-{ pkgs, lib, ... }:
+{ pkgs, config, lib, ... }:
 let
   dns-healthcheck = pkgs.writeShellApplication {
     name = "dns-healthcheck";
