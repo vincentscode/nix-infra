@@ -1,4 +1,4 @@
-{ pkgs, lib, ... }:
+{ pkgs, config, lib, ... }:
 let
   dns-healthcheck = pkgs.writeShellApplication {
     name = "dns-healthcheck";
@@ -13,7 +13,7 @@ in
 {
   security.acme.certs."${config.networking.fqdn}" = {
     extraDomainNames = [
-      "ns.${config.services.nextcloud.domain}"
+      "ns.${config.networking.domain}"
     ];
   };
 
