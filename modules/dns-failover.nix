@@ -13,7 +13,7 @@ in
 {
   security.acme.certs."${config.networking.fqdn}" = {
     extraDomainNames = [
-      "ns.${config.services.nextcloud.domain}"
+      "ns.${config.networking.domain}"
     ];
   };
 
