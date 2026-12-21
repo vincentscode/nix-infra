@@ -11,6 +11,12 @@ let
   };
 in
 {
+  security.acme.certs."${config.networking.fqdn}" = {
+    extraDomainNames = [
+      "ns.${config.services.nextcloud.domain}"
+    ];
+  };
+
   services.keepalived = {
     enable = true;
     openFirewall = true;
