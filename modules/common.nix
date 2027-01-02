@@ -42,6 +42,7 @@
   services.openssh.settings.PasswordAuthentication = false;
 
   services.comin = {
+    package = comin.packages.${pkgs.stdenv.hostPlatform.system}.comin;
     enable = true;
     remotes = [{
       name = "origin";
